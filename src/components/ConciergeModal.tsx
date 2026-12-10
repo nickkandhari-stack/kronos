@@ -29,7 +29,8 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
 
   if (!isOpen) return null;
 
-  const formspreeEndpoint = (import.meta.env.VITE_FORMSPREE_ENDPOINT || '').trim();
+  const DEFAULT_FORMSPREE_ENDPOINT = 'https://formspree.io/f/xbgydbdl';
+  const formspreeEndpoint = (import.meta.env.VITE_FORMSPREE_ENDPOINT || DEFAULT_FORMSPREE_ENDPOINT).trim();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
