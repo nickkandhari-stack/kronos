@@ -24,13 +24,71 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
   const [salonCity, setSalonCity] = useState<string>('Geneva Salon (Rue du Rhône)');
   const [message, setMessage] = useState<string>('');
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const formspreeEndpoint = (import.meta.env.VITE_FORMSPREE_ENDPOINT || '').trim();
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!fullName || !email) return;
-    setIsSubmitted(true);
+    if (!fullName.trim() || !email.trim()) return;
+
+    setSubmitError(null);
+
+    if (!formspreeEndpoint) {
+      setSubmitError(
+        'Formspree is not connected yet. Add your Formspree endpoint URL as VITE_FORMSPREE_ENDPOINT to receive inquiries in Gmail.'
+      );
+      return;
+    }
+
+    if (!/^https:\/\/formspree\.io\/f\/[a-zA-Z0-9_-]+$/.test(formspreeEndpoint)) {
+      setSubmitError(
+        'Invalid Formspree endpoint URL. It should look like https://formspree.io/f/yourFormId.'
+      );
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const response = await fetch(formspreeEndpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: fullName.trim(),
+          email: email.trim(),
+          _replyto: email.trim(),
+          phone: phone.trim() || 'Not provided',
+          preferredSalon: salonCity,
+          timepiece: initialWatch
+            ? `${initialWatch.maison} ${initialWatch.name} (${initialWatch.reference} · ${initialWatch.priceFormatted})`
+            : 'General Catalogue Inquiry',
+          message: message.trim() || 'No additional notes',
+          _subject: `KRONOS Inquiry: ${initialWatch ? initialWatch.name : 'Private Salon Viewing'}`,
+        }),
+      });
+
+      if (!response.ok) {
+        const data = await response.json().catch(() => null);
+        const apiError = data?.errors?.[0]?.message || 'Unable to send your request. Please try again.';
+        throw new Error(apiError);
+      }
+
+      setIsSubmitted(true);
+      setPhone('');
+      setMessage('');
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error ? err.message : 'Network error while sending your inquiry. Please try again.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -180,6 +238,12 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
               />
             </div>
 
+            {submitError && (
+              <div className="p-3 rounded-lg bg-red-950/60 border border-red-400/40 text-xs text-red-200 font-medium">
+                {submitError}
+              </div>
+            )}
+
             <div className="pt-2 flex items-center justify-between">
               <span className="text-xs text-[#B5CCC3] font-mono-num font-medium flex items-center gap-1.5">
                 <Shield className="w-3.5 h-3.5 text-[#FFCC53]" />
@@ -188,9 +252,10 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
 
               <button
                 type="submit"
-                className="px-6 py-2.5 bg-[#FFCC53] hover:bg-[#FFE082] text-[#041A14] text-[13px] font-bold rounded uppercase tracking-[0.1em] transition-colors cursor-pointer shadow-md"
+                disabled={isSubmitting}
+                className="px-6 py-2.5 bg-[#FFCC53] hover:bg-[#FFE082] disabled:opacity-60 disabled:cursor-not-allowed text-[#041A14] text-[13px] font-bold rounded uppercase tracking-[0.1em] transition-colors cursor-pointer shadow-md"
               >
-                Submit Request
+                {isSubmitting ? 'Sending...' : 'Submit Request'}
               </button>
             </div>
           </form>
