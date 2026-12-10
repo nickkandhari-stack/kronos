@@ -1,11 +1,23 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, loadEnv} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({mode}) => {
+  const env = loadEnv(mode, '.', '');
+  const formspreeEndpoint = (
+    env.VITE_FORMSPREE_ENDPOINT ||
+    env.FORMSPREE_ENDPOINT ||
+    process.env.VITE_FORMSPREE_ENDPOINT ||
+    process.env.FORMSPREE_ENDPOINT ||
+    ''
+  ).trim();
+
   return {
     plugins: [react(), tailwindcss()],
+    define: {
+      'import.meta.env.VITE_FORMSPREE_ENDPOINT': JSON.stringify(formspreeEndpoint),
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
