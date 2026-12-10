@@ -26,10 +26,10 @@ export const FeaturedShowcase: React.FC<FeaturedShowcaseProps> = ({
     <section id="featured" className="py-14 px-6 max-w-7xl mx-auto border-t border-[#082C22]/15">
       <div className="flex items-end justify-between mb-8">
         <div>
-          <span className="font-mono-num text-[11px] uppercase tracking-[0.25em] text-[#8C640A] font-semibold block mb-1">
+          <span className="font-mono-num text-xs uppercase tracking-[0.24em] text-[#8C640A] font-semibold block mb-1">
             EXEMPLARY PIECES
           </span>
-          <h2 className="text-3xl md:text-4xl font-serif-luxury font-light text-[#041A14]">
+          <h2 className="text-3xl md:text-4xl font-serif-luxury font-medium text-[#041A14] tracking-[0.02em]">
             Manufacture Highlights
           </h2>
         </div>
@@ -54,25 +54,25 @@ export const FeaturedShowcase: React.FC<FeaturedShowcaseProps> = ({
               </div>
 
               <div>
-                <span className="font-mono-num text-[11px] uppercase tracking-widest text-[#FFCC53] block">
+                <span className="font-mono-num text-xs uppercase tracking-[0.16em] text-[#FFCC53] font-semibold block">
                   {watch.maison} · {watch.reference}
                 </span>
-                <h3 className="text-xl font-serif-luxury text-[#FBF8EE] mt-1 font-normal group-hover:text-[#FFCC53] transition-colors">
+                <h3 className="text-[22px] font-serif-luxury text-[#FBF8EE] mt-1 font-semibold tracking-[0.02em] group-hover:text-[#FFCC53] transition-colors">
                   {watch.name}
                 </h3>
-                <div className="text-xs text-[#8EAA9F] font-mono-num mt-1 flex items-center gap-2">
+                <div className="text-[13px] text-[#B5CCC3] font-mono-num font-medium mt-1 flex items-center gap-2">
                   <span>{watch.diameterMm} mm</span>
-                  <span className="text-white/20">·</span>
+                  <span className="text-white/25">·</span>
                   <span>{watch.caliber}</span>
                 </div>
               </div>
             </div>
 
             <div className="pt-4 border-t border-[#FFCC53]/10 flex items-center justify-between mt-4">
-              <span className="text-base font-mono-num font-semibold text-[#FFCC53]">
+              <span className="text-lg font-mono-num font-bold text-[#FFCC53]">
                 {watch.priceFormatted}
               </span>
-              <span className="text-xs font-mono-num text-[#FFCC53] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+              <span className="text-[13px] font-mono-num font-semibold tracking-wide text-[#FFCC53] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                 <span>View Details</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </span>

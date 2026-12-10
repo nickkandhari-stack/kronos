@@ -5,7 +5,7 @@
 
 import React, { useState } from 'react';
 import { Header } from './components/Header';
-import MoltenMetal from './components/MoltenMetal';
+import { SilkClothBackground } from './components/SilkClothBackground';
 import { CatalogueHero } from './components/CatalogueHero';
 import { FeaturedShowcase } from './components/FeaturedShowcase';
 import { CatalogueGrid } from './components/CatalogueGrid';
@@ -72,37 +72,12 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-[#F5EFE2] text-[#041A14] flex flex-col font-sans selection:bg-[#FFCC53]/40 selection:text-[#041A14]">
-      {/* Fullscreen Silk Ivory Cloth Shader Background (MoltenMetal) */}
+      {/* Fullscreen Flowing Silk Ivory Cloth Shader Background */}
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none">
-        <MoltenMetal
-          colors={['#EAE0CB', '#F3ECE0', '#FAF6ED', '#FFF8E7']}
-          coreColor="#FFFFFF"
-          backgroundColor="#DDD0B8"
-          speed={0.24}
-          scale={3.0}
-          detail={3}
-          glow={2.3}
-          thickness={1.25}
-          swirl={1.15}
-          turbulence={0.22}
-          haze={0.84}
-          brightness={1.7}
-          colorMode="molten"
-          drift={0.38}
-          grain={0.035}
-          mouseInteraction={true}
-          mouseStrength={0.75}
-          flareOnClick={true}
-          opacity={1}
+        <SilkClothBackground
+          speed={0.55}
+          dpr={2}
           className="w-full h-full"
-        />
-
-        {/* Soft Silk Ivory Edge Vignette */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: 'radial-gradient(circle at 50% 30%, transparent 45%, rgba(226, 214, 192, 0.35) 88%, rgba(210, 196, 170, 0.5) 100%)'
-          }}
         />
       </div>
 

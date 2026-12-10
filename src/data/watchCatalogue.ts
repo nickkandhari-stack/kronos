@@ -3,6 +3,17 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import heroLuxuryWatchImg from '../assets/images/hero_luxury_watch_catalogue_1793879205986.jpg';
+import patekGrandComplicationImg from '../assets/images/watch_patek_grand_complication_1793879206933.jpg';
+import royalOakSteelImg from '../assets/images/watch_royal_oak_steel_1793879209048.jpg';
+import rolexSubmarinerImg from '../assets/images/watch_rolex_submariner_1793879207784.jpg';
+import breguetTourbillonImg from '../assets/images/watch_breguet_tourbillon_1793879753393.jpg';
+import grandSeikoSnowflakeImg from '../assets/images/watch_grand_seiko_snowflake_1793879754127.jpg';
+import credorEichiPorcelainImg from '../assets/images/watch_credor_eichi_porcelain_1793879754757.jpg';
+import hublotBigBangBlackImg from '../assets/images/watch_hublot_big_bang_black_1793879754775.jpg';
+
+export const HERO_WATCH_IMAGE = heroLuxuryWatchImg;
+
 export interface WatchModel {
   id: string;
   name: string;
@@ -46,7 +57,7 @@ export const WATCH_CATALOGUE: WatchModel[] = [
     priceFormatted: '$145,000',
     dialColor: 'Sunburst Royal Blue',
     strap: 'Integrated 18k White Gold',
-    image: '/src/assets/images/watch_patek_grand_complication_1793879206933.jpg',
+    image: patekGrandComplicationImg,
     badge: 'Grand Complication',
     highlights: [
       'Perpetual Calendar with Moon Phase',
@@ -73,7 +84,7 @@ export const WATCH_CATALOGUE: WatchModel[] = [
     priceFormatted: '$33,200',
     dialColor: 'Bleu Nuit, Nuage 50',
     strap: 'Integrated Satin Steel',
-    image: '/src/assets/images/watch_royal_oak_steel_1793879209048.jpg',
+    image: royalOakSteelImg,
     badge: 'Iconic Steel',
     highlights: [
       'Petite Tapisserie Guilloché Dial',
@@ -100,7 +111,7 @@ export const WATCH_CATALOGUE: WatchModel[] = [
     priceFormatted: '$10,250',
     dialColor: 'Gloss Black',
     strap: 'Oystersteel Glidelock',
-    image: '/src/assets/images/watch_rolex_submariner_1793879207784.jpg',
+    image: rolexSubmarinerImg,
     badge: 'Certified Diver',
     highlights: [
       'Cerachrom Ceramic Rotatable Bezel',
@@ -127,7 +138,7 @@ export const WATCH_CATALOGUE: WatchModel[] = [
     priceFormatted: '$635,000',
     dialColor: 'Engine-Turned Guilloché Silver',
     strap: 'Midnight Alligator Leather',
-    image: '/src/assets/images/watch_breguet_tourbillon_1793879753393.jpg',
+    image: breguetTourbillonImg,
     badge: 'Haute Horlogerie',
     highlights: [
       'Twin Revolving Tourbillon Cages',
@@ -154,7 +165,7 @@ export const WATCH_CATALOGUE: WatchModel[] = [
     priceFormatted: '$6,200',
     dialColor: 'Hotaka Snow Texture',
     strap: 'Titanium Zaratsu Bracelet',
-    image: '/src/assets/images/watch_grand_seiko_snowflake_1793879754127.jpg',
+    image: grandSeikoSnowflakeImg,
     badge: 'Zaratsu Polish',
     highlights: [
       'Wind-Carved Snowfield Dial Relief',
@@ -181,7 +192,7 @@ export const WATCH_CATALOGUE: WatchModel[] = [
     priceFormatted: '$54,000',
     dialColor: 'Noritake Bone China Porcelain',
     strap: 'Navy Alligator Leather',
-    image: '/src/assets/images/watch_credor_eichi_porcelain_1793879754757.jpg',
+    image: credorEichiPorcelainImg,
     badge: 'Micro Artist Studio',
     highlights: [
       'Hand-Painted Cobalt Blue Indices',
@@ -208,7 +219,7 @@ export const WATCH_CATALOGUE: WatchModel[] = [
     priceFormatted: '$24,100',
     dialColor: 'Matte Skeleton Sapphire',
     strap: 'Integrated Satin Black Ceramic',
-    image: '/src/assets/images/watch_hublot_big_bang_black_1793879754775.jpg',
+    image: hublotBigBangBlackImg,
     badge: 'Full Ceramic',
     highlights: [
       'Scratch-Proof 1,500 Vickers Ceramic',
@@ -235,7 +246,7 @@ export const WATCH_CATALOGUE: WatchModel[] = [
     priceFormatted: '$138,000',
     dialColor: 'Grained Silver & White Gold',
     strap: 'Matte Alligator Leather',
-    image: '/src/assets/images/hero_luxury_watch_catalogue_1793879205986.jpg',
+    image: heroLuxuryWatchImg,
     badge: 'Dual Resonance',
     highlights: [
       'Two Balances Locked in Acoustic Resonance',

@@ -6,6 +6,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Pause, Play, Compass, Sparkles } from 'lucide-react';
 
+import { WATCH_CATALOGUE, HERO_WATCH_IMAGE } from '../data/watchCatalogue';
+
 interface BackgroundSlide {
   id: string;
   name: string;
@@ -18,50 +20,14 @@ const CAROUSEL_SLIDES: BackgroundSlide[] = [
     id: 'hero',
     name: 'Master Chronometer',
     maison: 'Haute Horlogerie',
-    image: '/src/assets/images/hero_luxury_watch_catalogue_1793879205986.jpg'
+    image: HERO_WATCH_IMAGE
   },
-  {
-    id: 'patek',
-    name: 'Perpetual Calendar',
-    maison: 'Patek Philippe',
-    image: '/src/assets/images/watch_patek_grand_complication_1793879206933.jpg'
-  },
-  {
-    id: 'ap',
-    name: 'Royal Oak Extra-Thin',
-    maison: 'Audemars Piguet',
-    image: '/src/assets/images/watch_royal_oak_steel_1793879209048.jpg'
-  },
-  {
-    id: 'rolex',
-    name: 'Submariner Date 41',
-    maison: 'Rolex',
-    image: '/src/assets/images/watch_rolex_submariner_1793879207784.jpg'
-  },
-  {
-    id: 'breguet',
-    name: 'Classique Double Tourbillon',
-    maison: 'Breguet',
-    image: '/src/assets/images/watch_breguet_tourbillon_1793879753393.jpg'
-  },
-  {
-    id: 'grand-seiko',
-    name: 'Snowflake Spring Drive',
-    maison: 'Grand Seiko',
-    image: '/src/assets/images/watch_grand_seiko_snowflake_1793879754127.jpg'
-  },
-  {
-    id: 'credor',
-    name: 'Eichi II Porcelain',
-    maison: 'Credor',
-    image: '/src/assets/images/watch_credor_eichi_porcelain_1793879754757.jpg'
-  },
-  {
-    id: 'hublot',
-    name: 'Big Bang Ceramic',
-    maison: 'Hublot',
-    image: '/src/assets/images/watch_hublot_big_bang_black_1793879754775.jpg'
-  }
+  ...WATCH_CATALOGUE.slice(0, 7).map((w) => ({
+    id: w.id,
+    name: w.name,
+    maison: w.maison,
+    image: w.image
+  }))
 ];
 
 export const MorphingBackgroundCarousel: React.FC = () => {

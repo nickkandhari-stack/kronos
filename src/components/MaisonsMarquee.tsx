@@ -28,10 +28,10 @@ export const MaisonsMarquee: React.FC<MaisonsSectionProps> = ({ onSelectMaison }
     <section id="maisons" className="py-14 px-6 max-w-7xl mx-auto border-t border-[#082C22]/15">
       <div className="flex items-end justify-between mb-8">
         <div>
-          <span className="font-mono-num text-[11px] uppercase tracking-[0.25em] text-[#8C640A] font-semibold block mb-1">
+          <span className="font-mono-num text-xs uppercase tracking-[0.24em] text-[#8C640A] font-semibold block mb-1">
             MANUFACTURE HOUSES
           </span>
-          <h2 className="text-3xl md:text-4xl font-serif-luxury font-light text-[#041A14]">
+          <h2 className="text-3xl md:text-4xl font-serif-luxury font-medium text-[#041A14] tracking-[0.02em]">
             The Maisons
           </h2>
         </div>
@@ -50,10 +50,10 @@ export const MaisonsMarquee: React.FC<MaisonsSectionProps> = ({ onSelectMaison }
               }}
               className="p-5 bg-[#082C22]/95 backdrop-blur-md rounded-xl border border-[#FFCC53]/25 hover:border-[#FFCC53]/70 hover:bg-[#0D3E31] transition-all cursor-pointer group flex flex-col justify-between luxury-card-shadow"
             >
-              <span className="text-[10px] font-mono-num uppercase tracking-wider text-[#8EAA9F] block mb-2">
+              <span className="text-xs font-mono-num uppercase tracking-[0.16em] text-[#B5CCC3] font-medium block mb-2">
                 {city}
               </span>
-              <h3 className="text-base font-serif-luxury text-[#FBF8EE] group-hover:text-[#FFCC53] transition-colors font-medium">
+              <h3 className="text-lg font-serif-luxury text-[#FBF8EE] group-hover:text-[#FFCC53] transition-colors font-semibold tracking-[0.02em]">
                 {maison}
               </h3>
             </div>

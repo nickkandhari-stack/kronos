@@ -30,10 +30,9 @@ export const WatchCompareDrawer: React.FC<CompareDrawerProps> = ({
     <>
       {/* Floating Sticky Bottom Bar when minimized */}
       {!isOpen && (
-        <div className="fixed bottom-6 right-6 z-40 bg-[#082C22]/90 backdrop-blur-md border border-[#FFCC53]/40 rounded-full py-2.5 px-5 shadow-2xl flex items-center gap-4 text-xs font-mono-num luxury-card-shadow">
+        <div className="fixed bottom-6 right-6 z-40 bg-[#082C22]/92 backdrop-blur-md border border-[#FFCC53]/40 rounded-full py-2.5 px-5 shadow-2xl flex items-center gap-4 text-[13px] font-mono-num luxury-card-shadow">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#FFCC53] animate-pulse" />
-            <span className="text-[#FBF8EE] font-medium">
+            <span className="text-[#FBF8EE] font-semibold tracking-wide">
               Comparing {comparedWatches.length} {comparedWatches.length === 1 ? 'Timepiece' : 'Timepieces'}
             </span>
           </div>
@@ -41,13 +40,13 @@ export const WatchCompareDrawer: React.FC<CompareDrawerProps> = ({
           <div className="flex items-center gap-2">
             <button
               onClick={onToggleOpen}
-              className="px-3.5 py-1.5 bg-[#FFCC53] text-[#041A14] font-semibold rounded-full hover:bg-[#FFE082] transition-colors cursor-pointer shadow-sm"
+              className="px-4 py-1.5 bg-[#FFCC53] text-[#041A14] font-bold tracking-wide rounded-full hover:bg-[#FFE082] transition-colors cursor-pointer shadow-sm"
             >
               View Comparison
             </button>
             <button
               onClick={onClearAll}
-              className="text-[#8EAA9F] hover:text-[#FFCC53] p-1 cursor-pointer"
+              className="text-[#B5CCC3] hover:text-[#FFCC53] p-1 cursor-pointer"
               title="Clear Comparison"
             >
               <X className="w-3.5 h-3.5" />
@@ -65,10 +64,10 @@ export const WatchCompareDrawer: React.FC<CompareDrawerProps> = ({
             {/* Header */}
             <div className="flex items-center justify-between border-b border-[#FFCC53]/15 pb-4 mb-6">
               <div>
-                <span className="text-xs font-mono-num text-[#FFCC53] uppercase tracking-widest block">
+                <span className="text-xs font-mono-num font-semibold text-[#FFCC53] uppercase tracking-[0.2em] block">
                   TECHNICAL SPECIFICATION AUDIT
                 </span>
-                <h3 className="text-2xl font-serif-luxury font-light text-[#FBF8EE]">
+                <h3 className="text-2xl font-serif-luxury font-semibold tracking-[0.02em] text-[#FBF8EE]">
                   Comparative Inspection
                 </h3>
               </div>
@@ -133,54 +132,54 @@ export const WatchCompareDrawer: React.FC<CompareDrawerProps> = ({
                       {/* Name & Reference */}
                       <h4
                         onClick={() => onSelectWatch(w)}
-                        className="text-base font-serif-luxury text-[#FBF8EE] hover:text-[#FFCC53] transition-colors cursor-pointer font-normal"
+                        className="text-lg font-serif-luxury text-[#FBF8EE] hover:text-[#FFCC53] transition-colors cursor-pointer font-semibold tracking-[0.02em]"
                       >
                         {w.name}
                       </h4>
-                      <p className="text-[11px] font-mono-num text-[#8EAA9F] mt-0.5">
+                      <p className="text-xs font-mono-num font-medium text-[#B5CCC3] mt-0.5">
                         {w.reference}
                       </p>
 
-                      <div className="text-sm font-mono-num font-semibold text-[#FFCC53] mt-2 pb-3 border-b border-[#FFCC53]/10">
+                      <div className="text-base font-mono-num font-bold text-[#FFCC53] mt-2 pb-3 border-b border-[#FFCC53]/10">
                         {w.priceFormatted}
                       </div>
 
                       {/* Comparison Attributes Definition List */}
-                      <div className="space-y-2 text-xs font-mono-num pt-3">
+                      <div className="space-y-2 text-[13px] font-mono-num pt-3">
                         <div className="flex justify-between">
-                          <span className="text-[#8EAA9F]">Case Diameter:</span>
-                          <span className="text-[#FBF8EE] font-medium">{w.diameterMm} mm</span>
+                          <span className="text-[#8EAA9F] font-medium">Case Diameter:</span>
+                          <span className="text-[#FBF8EE] font-semibold">{w.diameterMm} mm</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-[#8EAA9F]">Thickness:</span>
-                          <span className="text-[#FBF8EE] font-medium">{w.thicknessMm} mm</span>
+                          <span className="text-[#8EAA9F] font-medium">Thickness:</span>
+                          <span className="text-[#FBF8EE] font-semibold">{w.thicknessMm} mm</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-[#8EAA9F]">Movement:</span>
-                          <span className="text-[#FBF8EE]">{w.movementType}</span>
+                          <span className="text-[#8EAA9F] font-medium">Movement:</span>
+                          <span className="text-[#FBF8EE] font-semibold">{w.movementType}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-[#8EAA9F]">Power Reserve:</span>
-                          <span className="text-[#FBF8EE]">{w.powerReserveHours} Hours</span>
+                          <span className="text-[#8EAA9F] font-medium">Power Reserve:</span>
+                          <span className="text-[#FBF8EE] font-semibold">{w.powerReserveHours} Hours</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-[#8EAA9F]">Water Resistance:</span>
-                          <span className="text-[#FBF8EE]">{w.waterResistanceAtm} ATM ({w.waterResistanceAtm * 10}m)</span>
+                          <span className="text-[#8EAA9F] font-medium">Water Resistance:</span>
+                          <span className="text-[#FBF8EE] font-semibold">{w.waterResistanceAtm} ATM ({w.waterResistanceAtm * 10}m)</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-[#8EAA9F]">Frequency:</span>
-                          <span className="text-[#FBF8EE]">{w.vph.toLocaleString()} VPH</span>
+                          <span className="text-[#8EAA9F] font-medium">Frequency:</span>
+                          <span className="text-[#FBF8EE] font-semibold">{w.vph.toLocaleString()} VPH</span>
                         </div>
                         <div className="flex justify-between pt-1 border-t border-[#FFCC53]/10">
-                          <span className="text-[#8EAA9F]">Material:</span>
-                          <span className="text-[#FBF8EE] text-right truncate max-w-[130px]">{w.caseMaterial}</span>
+                          <span className="text-[#8EAA9F] font-medium">Material:</span>
+                          <span className="text-[#FBF8EE] font-semibold text-right truncate max-w-[140px]">{w.caseMaterial}</span>
                         </div>
                       </div>
                     </div>
 
                     <button
                       onClick={() => onSelectWatch(w)}
-                      className="w-full py-2 bg-white/[0.06] hover:bg-[#FFCC53] text-[#FBF8EE] hover:text-[#041A14] text-xs font-medium rounded transition-colors cursor-pointer"
+                      className="w-full py-2 bg-white/[0.06] hover:bg-[#FFCC53] text-[#FBF8EE] hover:text-[#041A14] text-[13px] font-bold tracking-wide rounded transition-colors cursor-pointer"
                     >
                       View Full Details
                     </button>

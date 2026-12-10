@@ -51,13 +51,13 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
               <CheckCircle2 className="w-6 h-6" />
             </div>
 
-            <h3 className="text-2xl font-serif-luxury font-light text-[#FBF8EE]">
+            <h3 className="text-2xl font-serif-luxury font-semibold tracking-[0.02em] text-[#FBF8EE]">
               Salon Appointment Requested
             </h3>
 
-            <p className="text-xs text-[#8EAA9F] max-w-md mx-auto leading-relaxed">
-              Thank you, <span className="text-[#FBF8EE] font-medium">{fullName}</span>. An atelier client advisor from our {salonCity} has received your inquiry reference{' '}
-              <span className="font-mono-num text-[#FFCC53]">#KRN-2026-INQ</span> and will contact you within 4 hours.
+            <p className="text-sm text-[#B5CCC3] font-medium max-w-md mx-auto leading-relaxed">
+              Thank you, <span className="text-[#FBF8EE] font-semibold">{fullName}</span>. An atelier client advisor from our {salonCity} has received your inquiry reference{' '}
+              <span className="font-mono-num font-semibold text-[#FFCC53]">#KRN-2026-INQ</span> and will contact you within 4 hours.
             </p>
 
             <div className="pt-4">
@@ -66,7 +66,7 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
                   setIsSubmitted(false);
                   onClose();
                 }}
-                className="px-6 py-2.5 bg-[#FFCC53] text-[#041A14] text-xs font-semibold rounded cursor-pointer hover:bg-[#FFE082] transition-colors shadow-md"
+                className="px-6 py-2.5 bg-[#FFCC53] text-[#041A14] text-[13px] font-bold tracking-wider uppercase rounded cursor-pointer hover:bg-[#FFE082] transition-colors shadow-md"
               >
                 Return to Catalogue
               </button>
@@ -75,13 +75,13 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
         ) : (
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <span className="text-xs font-mono-num uppercase tracking-widest text-[#FFCC53] block mb-1">
+              <span className="text-xs font-mono-num font-semibold uppercase tracking-[0.2em] text-[#FFCC53] block mb-1">
                 PRIVATE CLIENT ADVISORY
               </span>
-              <h3 className="text-2xl font-serif-luxury font-light text-[#FBF8EE]">
+              <h3 className="text-2xl font-serif-luxury font-semibold tracking-[0.02em] text-[#FBF8EE]">
                 Request Private Salon Viewing & Allocation
               </h3>
-              <p className="text-xs text-[#8EAA9F] mt-1 font-light">
+              <p className="text-sm text-[#B5CCC3] mt-1 font-medium">
                 Schedule a confidential consultation with an authorized horological advisor.
               </p>
             </div>
@@ -107,9 +107,9 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
               </div>
             )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono-num">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[13px] font-mono-num">
               <div>
-                <label className="text-[#8EAA9F] block mb-1.5 uppercase text-[10px]">
+                <label className="text-[#B5CCC3] block mb-1.5 uppercase text-[11px] font-semibold tracking-wider">
                   Full Name *
                 </label>
                 <input
@@ -118,12 +118,12 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
                   placeholder="e.g. Lord Marcus Vance"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="w-full bg-[#0D3E31] border border-[#FFCC53]/20 rounded px-3 py-2 text-[#FBF8EE] focus:outline-none focus:border-[#FFCC53]"
+                  className="w-full bg-[#0D3E31] border border-[#FFCC53]/25 rounded px-3 py-2 text-[#FBF8EE] font-medium focus:outline-none focus:border-[#FFCC53]"
                 />
               </div>
 
               <div>
-                <label className="text-[#8EAA9F] block mb-1.5 uppercase text-[10px]">
+                <label className="text-[#B5CCC3] block mb-1.5 uppercase text-[11px] font-semibold tracking-wider">
                   Email Address *
                 </label>
                 <input
@@ -132,12 +132,12 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
                   placeholder="name@domain.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-[#0D3E31] border border-[#FFCC53]/20 rounded px-3 py-2 text-[#FBF8EE] focus:outline-none focus:border-[#FFCC53]"
+                  className="w-full bg-[#0D3E31] border border-[#FFCC53]/25 rounded px-3 py-2 text-[#FBF8EE] font-medium focus:outline-none focus:border-[#FFCC53]"
                 />
               </div>
 
               <div>
-                <label className="text-[#8EAA9F] block mb-1.5 uppercase text-[10px]">
+                <label className="text-[#B5CCC3] block mb-1.5 uppercase text-[11px] font-semibold tracking-wider">
                   Direct Contact Number
                 </label>
                 <input
@@ -145,18 +145,18 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
                   placeholder="+41 22 819 1800"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full bg-[#0D3E31] border border-[#FFCC53]/20 rounded px-3 py-2 text-[#FBF8EE] focus:outline-none focus:border-[#FFCC53]"
+                  className="w-full bg-[#0D3E31] border border-[#FFCC53]/25 rounded px-3 py-2 text-[#FBF8EE] font-medium focus:outline-none focus:border-[#FFCC53]"
                 />
               </div>
 
               <div>
-                <label className="text-[#8EAA9F] block mb-1.5 uppercase text-[10px]">
+                <label className="text-[#B5CCC3] block mb-1.5 uppercase text-[11px] font-semibold tracking-wider">
                   Preferred Salon
                 </label>
                 <select
                   value={salonCity}
                   onChange={(e) => setSalonCity(e.target.value)}
-                  className="w-full bg-[#0D3E31] border border-[#FFCC53]/20 rounded px-3 py-2 text-[#FBF8EE] focus:outline-none focus:border-[#FFCC53] cursor-pointer"
+                  className="w-full bg-[#0D3E31] border border-[#FFCC53]/25 rounded px-3 py-2 text-[#FBF8EE] font-medium focus:outline-none focus:border-[#FFCC53] cursor-pointer"
                 >
                   <option value="Geneva Salon (Rue du Rhône)">Geneva Salon (Rue du Rhône)</option>
                   <option value="Tokyo Salon (Ginza District)">Tokyo Salon (Ginza District)</option>
@@ -168,7 +168,7 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
             </div>
 
             <div>
-              <label className="text-[#8EAA9F] block mb-1.5 text-xs font-mono-num uppercase text-[10px]">
+              <label className="text-[#B5CCC3] block mb-1.5 font-mono-num uppercase text-[11px] font-semibold tracking-wider">
                 Specific Questions / Acquisition Inquiries (Optional)
               </label>
               <textarea
@@ -176,19 +176,19 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
                 placeholder="Indicate your preferred appointment timing or bespoke strap configurations..."
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                className="w-full bg-[#0D3E31] border border-[#FFCC53]/20 rounded px-3 py-2 text-xs text-[#FBF8EE] focus:outline-none focus:border-[#FFCC53]"
+                className="w-full bg-[#0D3E31] border border-[#FFCC53]/25 rounded px-3 py-2 text-[13px] font-medium text-[#FBF8EE] focus:outline-none focus:border-[#FFCC53]"
               />
             </div>
 
             <div className="pt-2 flex items-center justify-between">
-              <span className="text-[11px] text-[#8EAA9F] font-mono-num flex items-center gap-1.5">
+              <span className="text-xs text-[#B5CCC3] font-mono-num font-medium flex items-center gap-1.5">
                 <Shield className="w-3.5 h-3.5 text-[#FFCC53]" />
                 Confidentiality Guaranteed
               </span>
 
               <button
                 type="submit"
-                className="px-6 py-2.5 bg-[#FFCC53] hover:bg-[#FFE082] text-[#041A14] text-xs font-semibold rounded uppercase tracking-wider transition-colors cursor-pointer shadow-md"
+                className="px-6 py-2.5 bg-[#FFCC53] hover:bg-[#FFE082] text-[#041A14] text-[13px] font-bold rounded uppercase tracking-[0.1em] transition-colors cursor-pointer shadow-md"
               >
                 Submit Request
               </button>

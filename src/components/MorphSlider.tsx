@@ -6,7 +6,8 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { Renderer, Triangle, Program, Mesh, Texture } from 'ogl';
 import { gsap } from 'gsap';
-import { Eye, Sparkles } from 'lucide-react';
+import { Eye } from 'lucide-react';
+import { HERO_WATCH_IMAGE } from '../data/watchCatalogue';
 import './MorphSlider.css';
 
 export interface MorphSliderItem {
@@ -53,7 +54,7 @@ const TRANSITIONS: Record<MorphTransitionType, number> = {
 
 const DEFAULT_ITEMS: MorphSliderItem[] = [
   {
-    image: '/src/assets/images/hero_luxury_watch_catalogue_1793879205986.jpg',
+    image: HERO_WATCH_IMAGE,
     caption: 'Haute Horlogerie Masterpiece',
     maison: 'KRONOS',
     reference: 'CHRONO-2026',
@@ -287,6 +288,7 @@ class MorphEngine {
   resizeObserver: ResizeObserver;
   boundLoop: (t: number) => void;
   raf: number;
+  destroyed: boolean;
 
   constructor(
     container: HTMLElement,
@@ -318,6 +320,7 @@ class MorphEngine {
     this.dragDir = 0;
     this.shownIndex = startIndex;
     this.tween = null;
+    this.destroyed = false;
 
     this.renderer = new Renderer({
       alpha: false,
@@ -329,6 +332,8 @@ class MorphEngine {
 
     this.canvas = this.gl.canvas;
     this.canvas.className = 'morph-slider-canvas';
+    this.canvas.style.opacity = '0';
+    this.canvas.style.transition = 'opacity 0.25s ease';
     container.appendChild(this.canvas);
 
     this.geometry = new Triangle(this.gl);
@@ -379,8 +384,8 @@ class MorphEngine {
     this.items.forEach((item, index) => {
       const img = new Image();
       img.crossOrigin = 'anonymous';
-      img.src = item.image;
-      img.onload = () => {
+      const applyTexture = () => {
+        if (this.destroyed || !img.naturalWidth) return;
         const texture = new Texture(this.gl, { generateMipmaps: false });
         texture.image = img as any;
         this.textures[index] = texture;
@@ -388,9 +393,19 @@ class MorphEngine {
         if (index === this.current) {
           this.program.uniforms.tCurrent.value = texture;
           this.program.uniforms.uCurrentSize.value = this.sizes[index];
+          if (!this.animating && !this.dragging) {
+            this.program.uniforms.tNext.value = texture;
+            this.program.uniforms.uNextSize.value = this.sizes[index];
+          }
+          this.canvas.style.opacity = '1';
         }
       };
+      img.onload = applyTexture;
       img.onerror = () => {};
+      img.src = item.image;
+      if (img.complete && img.naturalWidth > 0) {
+        applyTexture();
+      }
     });
   }
 
@@ -550,6 +565,7 @@ class MorphEngine {
   }
 
   destroy() {
+    this.destroyed = true;
     cancelAnimationFrame(this.raf);
     if (this.tween) this.tween.kill();
     this.resizeObserver.disconnect();
@@ -723,10 +739,20 @@ export default function MorphSlider({
       onMouseLeave={() => setHovering(false)}
       {...props}
     >
+      {/* Instant native image layer beneath WebGL canvas for zero-flash display & non-WebGL fallback */}
+      {currentItem && (
+        <img
+          src={currentItem.image}
+          alt={currentItem.caption || 'Luxury timepiece'}
+          referrerPolicy="no-referrer"
+          className="absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none"
+        />
+      )}
+
       {/* WebGL Canvas Stage */}
       <div
         ref={containerRef}
-        className="morph-slider-stage"
+        className="morph-slider-stage z-[1]"
         role="group"
         aria-roledescription="carousel"
         aria-label="Image morph slider"
@@ -740,13 +766,12 @@ export default function MorphSlider({
 
       {/* Top Shader Transition Mode Selector & Counter */}
       <div className="absolute top-5 inset-x-6 z-20 flex items-center justify-between pointer-events-none">
-        <div className="flex items-center gap-2 bg-[#041A14]/85 backdrop-blur-md px-3 py-1.5 rounded-full border border-[#FFCC53]/30 pointer-events-auto shadow-lg">
-          <span className="w-2 h-2 rounded-full bg-[#FFCC53] animate-pulse" />
-          <span className="text-[10px] font-mono-num uppercase tracking-wider text-[#FFCC53] font-medium">
-            GPU DISPLACEMENT REEL
+        <div className="flex items-center gap-2 bg-[#041A14]/85 backdrop-blur-md px-3.5 py-1.5 rounded-sm border border-[#FFCC53]/30 pointer-events-auto shadow-lg">
+          <span className="text-xs font-mono-num uppercase tracking-[0.16em] text-[#FFCC53] font-semibold">
+            COLLECTION GALLERY
           </span>
-          <span className="text-white/20">|</span>
-          <span className="text-[10px] font-mono-num text-[#8EAA9F]">
+          <span className="text-white/25">|</span>
+          <span className="text-xs font-mono-num font-semibold text-[#B5CCC3]">
             {index + 1} / {items.length}
           </span>
         </div>
@@ -760,12 +785,12 @@ export default function MorphSlider({
                 setCurrentTransition(t);
                 optsRef.current.transition = t;
               }}
-              className={`px-2.5 py-1 text-[10px] font-mono-num uppercase rounded-full transition-all cursor-pointer ${
+              className={`px-3 py-1 text-xs font-mono-num uppercase tracking-wider rounded-full transition-all cursor-pointer ${
                 currentTransition === t
                   ? 'bg-[#FFCC53] text-[#041A14] font-bold shadow-sm'
-                  : 'text-[#8EAA9F] hover:text-[#FBF8EE] hover:bg-white/[0.05]'
+                  : 'text-[#B5CCC3] hover:text-[#FBF8EE] hover:bg-white/[0.05] font-medium'
               }`}
-              title={`Switch shader algorithm to ${t}`}
+              title={`Switch transition style to ${t}`}
             >
               {t}
             </button>
@@ -785,24 +810,24 @@ export default function MorphSlider({
                 className={`morph-slider-caption-text ${isActive ? 'is-active' : ''}`}
               >
                 {item.maison && (
-                  <div className="flex items-center gap-2 text-[11px] font-mono-num text-[#FFCC53] uppercase tracking-widest font-semibold mb-1">
+                  <div className="flex items-center gap-2 text-xs font-mono-num text-[#FFCC53] uppercase tracking-[0.16em] font-semibold mb-1">
                     <span>{item.maison}</span>
                     {item.reference && (
                       <>
                         <span className="text-white/30">·</span>
-                        <span className="text-[#8EAA9F] font-normal">{item.reference}</span>
+                        <span className="text-[#B5CCC3] font-medium">{item.reference}</span>
                       </>
                     )}
                   </div>
                 )}
 
-                <h3 className="text-lg sm:text-2xl font-serif-luxury text-[#FBF8EE] font-light leading-snug">
+                <h3 className="text-xl sm:text-2xl font-serif-luxury text-[#FBF8EE] font-semibold tracking-[0.02em] leading-snug">
                   {item.caption}
                 </h3>
 
                 <div className="mt-2.5 flex items-center gap-4">
                   {item.price && (
-                    <span className="text-base font-mono-num font-semibold text-[#FFCC53]">
+                    <span className="text-lg font-mono-num font-bold text-[#FFCC53]">
                       {item.price}
                     </span>
                   )}
@@ -813,7 +838,7 @@ export default function MorphSlider({
                         e.stopPropagation();
                         onSelectSlide(item, i);
                       }}
-                      className="pointer-events-auto px-3.5 py-1.5 rounded-lg bg-[#FFCC53] hover:bg-[#FFE082] text-[#041A14] text-xs font-semibold flex items-center gap-1.5 transition-all shadow-md cursor-pointer"
+                      className="pointer-events-auto px-4 py-1.5 rounded-lg bg-[#FFCC53] hover:bg-[#FFE082] text-[#041A14] text-[13px] font-bold tracking-wide flex items-center gap-1.5 transition-all shadow-md cursor-pointer"
                     >
                       <Eye className="w-3.5 h-3.5 text-[#041A14]" />
                       <span>Inspect Piece</span>

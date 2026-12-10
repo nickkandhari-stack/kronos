@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: 'Dosis', system-ui, -apple-system, sans-serif;
+}
+
 @layer base {
   :root {
     --color-phthalo-dark: #041A14;
@@ -13,25 +17,27 @@
   }
 
   body {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Dosis', system-ui, -apple-system, sans-serif;
+    letter-spacing: 0.015em;
     background-color: #F5EFE2;
     color: #041A14;
     overflow-x: hidden;
   }
 
-  h1, h2, h3, .font-serif-luxury {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    letter-spacing: -0.01em;
+  h1, h2, h3, h4, .font-serif-luxury {
+    font-family: 'Dosis', system-ui, -apple-system, sans-serif;
+    letter-spacing: 0.025em;
   }
 
   .font-subhead {
-    font-family: 'Cinzel', serif;
-    letter-spacing: 0.12em;
+    font-family: 'Dosis', system-ui, -apple-system, sans-serif;
+    letter-spacing: 0.24em;
   }
 
   .font-mono-num {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Dosis', system-ui, -apple-system, sans-serif;
     font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
   }
 }
 

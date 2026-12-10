@@ -155,17 +155,17 @@ export const WatchDetailModal: React.FC<WatchDetailModalProps> = ({
           <div className="lg:col-span-6 space-y-5 flex flex-col justify-between">
             <div className="space-y-4">
               <div>
-                <span className="font-mono-num text-xs tracking-widest text-[#FFCC53] uppercase block">
+                <span className="font-mono-num text-xs tracking-[0.18em] text-[#FFCC53] font-semibold uppercase block">
                   {watch.maison} · {watch.category}
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-serif-luxury text-[#FBF8EE] font-normal mt-1">
+                <h2 className="text-2xl sm:text-3xl font-serif-luxury text-[#FBF8EE] font-semibold tracking-[0.02em] mt-1">
                   {watch.name}
                 </h2>
                 <div className="flex items-baseline justify-between mt-3 pb-3 border-b border-[#FFCC53]/15">
-                  <span className="text-2xl font-mono-num font-semibold text-[#FFCC53]">
+                  <span className="text-2xl font-mono-num font-bold text-[#FFCC53]">
                     {watch.priceFormatted}
                   </span>
-                  <span className="text-xs font-mono-num text-[#FFCC53] bg-[#FFCC53]/10 px-2 py-0.5 rounded border border-[#FFCC53]/20">
+                  <span className="text-xs font-mono-num font-semibold text-[#FFCC53] bg-[#FFCC53]/10 px-2.5 py-0.5 rounded border border-[#FFCC53]/20">
                     {watch.availability}
                   </span>
                 </div>
@@ -173,47 +173,47 @@ export const WatchDetailModal: React.FC<WatchDetailModalProps> = ({
 
               {/* Technical Specifications Matrix */}
               <div>
-                <span className="text-[11px] font-mono-num uppercase tracking-wider text-[#FFCC53] block mb-2">
+                <span className="text-xs font-mono-num font-semibold uppercase tracking-[0.16em] text-[#FFCC53] block mb-2">
                   Technical Specifications
                 </span>
-                <div className="grid grid-cols-2 gap-2 text-xs font-mono-num bg-[#041A14]/75 p-3.5 rounded-lg border border-[#FFCC53]/15">
+                <div className="grid grid-cols-2 gap-2.5 text-[13px] font-mono-num bg-[#041A14]/75 p-4 rounded-lg border border-[#FFCC53]/15">
                   <div>
-                    <span className="text-[#8EAA9F] block text-[10px] uppercase">Diameter</span>
-                    <span className="text-[#FBF8EE] font-medium">{watch.diameterMm} mm</span>
+                    <span className="text-[#8EAA9F] block text-[11px] font-semibold uppercase tracking-wider">Diameter</span>
+                    <span className="text-[#FBF8EE] font-semibold">{watch.diameterMm} mm</span>
                   </div>
                   <div>
-                    <span className="text-[#8EAA9F] block text-[10px] uppercase">Thickness</span>
-                    <span className="text-[#FBF8EE] font-medium">{watch.thicknessMm} mm</span>
+                    <span className="text-[#8EAA9F] block text-[11px] font-semibold uppercase tracking-wider">Thickness</span>
+                    <span className="text-[#FBF8EE] font-semibold">{watch.thicknessMm} mm</span>
                   </div>
                   <div>
-                    <span className="text-[#8EAA9F] block text-[10px] uppercase">Calibre</span>
-                    <span className="text-[#FBF8EE] font-medium truncate block">{watch.caliber}</span>
+                    <span className="text-[#8EAA9F] block text-[11px] font-semibold uppercase tracking-wider">Calibre</span>
+                    <span className="text-[#FBF8EE] font-semibold truncate block">{watch.caliber}</span>
                   </div>
                   <div>
-                    <span className="text-[#8EAA9F] block text-[10px] uppercase">Power Reserve</span>
-                    <span className="text-[#FBF8EE] font-medium">{watch.powerReserveHours} Hours</span>
+                    <span className="text-[#8EAA9F] block text-[11px] font-semibold uppercase tracking-wider">Power Reserve</span>
+                    <span className="text-[#FBF8EE] font-semibold">{watch.powerReserveHours} Hours</span>
                   </div>
                   <div>
-                    <span className="text-[#8EAA9F] block text-[10px] uppercase">Water Resistance</span>
-                    <span className="text-[#FBF8EE] font-medium">{watch.waterResistanceAtm} ATM ({watch.waterResistanceAtm * 10}m)</span>
+                    <span className="text-[#8EAA9F] block text-[11px] font-semibold uppercase tracking-wider">Water Resistance</span>
+                    <span className="text-[#FBF8EE] font-semibold">{watch.waterResistanceAtm} ATM ({watch.waterResistanceAtm * 10}m)</span>
                   </div>
                   <div>
-                    <span className="text-[#8EAA9F] block text-[10px] uppercase">Frequency</span>
-                    <span className="text-[#FBF8EE] font-medium">{watch.vph.toLocaleString()} VPH</span>
+                    <span className="text-[#8EAA9F] block text-[11px] font-semibold uppercase tracking-wider">Frequency</span>
+                    <span className="text-[#FBF8EE] font-semibold">{watch.vph.toLocaleString()} VPH</span>
                   </div>
-                  <div className="col-span-2 pt-1 border-t border-[#FFCC53]/10">
-                    <span className="text-[#8EAA9F] block text-[10px] uppercase">Material & Dial</span>
-                    <span className="text-[#FBF8EE]">{watch.caseMaterial} · {watch.dialColor}</span>
+                  <div className="col-span-2 pt-1.5 border-t border-[#FFCC53]/10">
+                    <span className="text-[#8EAA9F] block text-[11px] font-semibold uppercase tracking-wider">Material & Dial</span>
+                    <span className="text-[#FBF8EE] font-medium">{watch.caseMaterial} · {watch.dialColor}</span>
                   </div>
                 </div>
               </div>
 
-              {/* Craftsmanship Highlights (Short 3-bullet points) */}
+              {/* Craftsmanship Highlights */}
               <div>
-                <span className="text-[11px] font-mono-num uppercase tracking-wider text-[#FFCC53] block mb-2">
+                <span className="text-xs font-mono-num font-semibold uppercase tracking-[0.16em] text-[#FFCC53] block mb-2">
                   Atelier Highlights
                 </span>
-                <ul className="space-y-1.5 text-xs text-[#FBF8EE]/90 font-mono-num">
+                <ul className="space-y-1.5 text-[13px] text-[#FBF8EE]/90 font-medium">
                   {watch.highlights.map((h, i) => (
                     <li key={i} className="flex items-center gap-2">
                       <span className="text-[#FFCC53]">•</span>
@@ -228,7 +228,7 @@ export const WatchDetailModal: React.FC<WatchDetailModalProps> = ({
             <div className="pt-4 border-t border-[#FFCC53]/15 flex items-center gap-3">
               <button
                 onClick={() => onOpenConcierge(watch)}
-                className="flex-1 py-3 px-4 bg-[#FFCC53] hover:bg-[#FFE082] text-[#041A14] font-semibold text-xs tracking-wider uppercase rounded transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md"
+                className="flex-1 py-3 px-4 bg-[#FFCC53] hover:bg-[#FFE082] text-[#041A14] font-bold text-[13px] tracking-[0.1em] uppercase rounded transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md"
               >
                 <span>Request Salon Viewing</span>
                 <ArrowRight className="w-4 h-4" />
@@ -236,10 +236,10 @@ export const WatchDetailModal: React.FC<WatchDetailModalProps> = ({
 
               <button
                 onClick={() => onToggleSave(watch.id)}
-                className={`py-3 px-4 border rounded text-xs font-mono-num flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                className={`py-3 px-4 border rounded text-[13px] font-mono-num font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                   isSaved
                     ? 'bg-[#FFCC53]/20 border-[#FFCC53] text-[#FFCC53]'
-                    : 'border-[#FFCC53]/20 text-[#8EAA9F] hover:text-[#FBF8EE] hover:border-[#FFCC53]/50'
+                    : 'border-[#FFCC53]/25 text-[#B5CCC3] hover:text-[#FBF8EE] hover:border-[#FFCC53]/50'
                 }`}
               >
                 <Bookmark className="w-4 h-4" />

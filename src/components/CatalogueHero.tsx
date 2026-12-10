@@ -1,7 +1,7 @@
-import React from 'react';
-import { ArrowRight, Sparkles, Layers, Sliders } from 'lucide-react';
+import React, { useMemo } from 'react';
+import { ArrowRight } from 'lucide-react';
 import MorphSlider, { MorphSliderItem } from './MorphSlider';
-import { WatchModel, WATCH_CATALOGUE } from '../data/watchCatalogue';
+import { WatchModel, WATCH_CATALOGUE, HERO_WATCH_IMAGE } from '../data/watchCatalogue';
 
 interface HeroProps {
   totalCount: number;
@@ -18,27 +18,30 @@ export const CatalogueHero: React.FC<HeroProps> = ({
   onSelectWatch,
   watches = WATCH_CATALOGUE,
 }) => {
-  // Convert catalogue watches to MorphSlider items
-  const sliderItems: MorphSliderItem[] = [
-    {
-      id: 'hero',
-      image: '/src/assets/images/hero_luxury_watch_catalogue_1793879205986.jpg',
-      caption: 'KRONOS Master Chronometer',
-      maison: 'Haute Horlogerie',
-      reference: 'Ref. CHR-2026',
-      price: '$185,000',
-      category: 'Grand Complications'
-    },
-    ...watches.map((w) => ({
-      id: w.id,
-      image: w.image,
-      caption: w.name,
-      maison: w.maison,
-      reference: w.reference,
-      price: w.priceFormatted,
-      category: w.category
-    }))
-  ];
+  // Memoize MorphSlider items so WebGL stage never resets on parent re-renders
+  const sliderItems: MorphSliderItem[] = useMemo(
+    () => [
+      {
+        id: 'hero',
+        image: HERO_WATCH_IMAGE,
+        caption: 'KRONOS Master Chronometer',
+        maison: 'Haute Horlogerie',
+        reference: 'Ref. CHR-2026',
+        price: '$185,000',
+        category: 'Grand Complications',
+      },
+      ...watches.map((w) => ({
+        id: w.id,
+        image: w.image,
+        caption: w.name,
+        maison: w.maison,
+        reference: w.reference,
+        price: w.priceFormatted,
+        category: w.category,
+      })),
+    ],
+    [watches]
+  );
 
   const handleSelectSlide = (item: MorphSliderItem) => {
     if (!onSelectWatch) return;
@@ -53,25 +56,22 @@ export const CatalogueHero: React.FC<HeroProps> = ({
       {/* Top Editorial Bar */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 mb-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#082C22] animate-pulse" />
-            <span className="font-mono-num text-[11px] uppercase tracking-[0.25em] text-[#8C640A] font-semibold">
-              HAUTE HORLOGERIE ARCHIVE · 2026 EDITIONS
-            </span>
-          </div>
+          <span className="font-mono-num text-xs uppercase tracking-[0.24em] text-[#8C640A] font-semibold block mb-1.5">
+            Haute Horlogerie Archive · 2026 Editions
+          </span>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif-luxury font-light text-[#041A14] leading-[1.1]">
-            Curated Timepiece <span className="italic font-normal text-[#8C640A]">Gallery</span>
+          <h1 className="text-4xl sm:text-5xl md:text-[3.35rem] font-serif-luxury font-medium text-[#041A14] leading-[1.08] tracking-[0.02em] text-balance">
+            Curated Timepiece <span className="font-bold text-[#8C640A]">Gallery</span>
           </h1>
         </div>
 
         <div className="flex items-center gap-3">
           <button
             onClick={onExploreClick}
-            className="px-5 py-2.5 bg-[#082C22] hover:bg-[#0D3E31] text-[#FFCC53] font-bold text-xs tracking-wider uppercase rounded-lg transition-all flex items-center gap-2 shadow-lg border border-[#FFCC53]/30 cursor-pointer"
+            className="px-5 py-2.5 bg-[#082C22] hover:bg-[#0D3E31] text-[#FFCC53] font-bold text-[13px] tracking-[0.12em] uppercase rounded-lg transition-all flex items-center gap-2 shadow-lg border border-[#FFCC53]/30 cursor-pointer whitespace-nowrap"
           >
             <span>Catalogue ({totalCount})</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-4 h-4" />
           </button>
         </div>
       </div>
@@ -101,8 +101,8 @@ export const CatalogueHero: React.FC<HeroProps> = ({
       {/* Category Shortcuts strip */}
       <div className="flex items-center justify-between flex-wrap gap-3 pt-1">
         <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-          <span className="text-xs font-mono-num text-[#082C22]/75 uppercase tracking-wider pr-2 hidden sm:inline font-semibold">
-            Direct Filter:
+          <span className="text-[13px] font-mono-num text-[#082C22]/80 uppercase tracking-[0.12em] pr-2 hidden sm:inline font-semibold">
+            Filter:
           </span>
           {['All Categories', 'Grand Complications', 'Iconic Sports', 'Haute Horlogerie', 'Artistic Craft'].map((cat) => (
             <button
@@ -111,16 +111,15 @@ export const CatalogueHero: React.FC<HeroProps> = ({
                 onSelectCategory(cat);
                 onExploreClick();
               }}
-              className="px-3.5 py-1.5 text-xs font-mono-num rounded-lg bg-[#082C22]/90 hover:bg-[#041A14] text-[#FBF8EE] hover:text-[#FFCC53] border border-[#FFCC53]/25 hover:border-[#FFCC53]/60 transition-all cursor-pointer whitespace-nowrap shadow-sm"
+              className="px-4 py-1.5 text-[13px] font-medium tracking-wide rounded-lg bg-[#082C22]/90 hover:bg-[#041A14] text-[#FBF8EE] hover:text-[#FFCC53] border border-[#FFCC53]/25 hover:border-[#FFCC53]/60 transition-all cursor-pointer whitespace-nowrap shadow-sm"
             >
               {cat}
             </button>
           ))}
         </div>
 
-        <div className="text-xs font-mono-num text-[#082C22]/80 flex items-center gap-2 font-medium">
-          <span className="w-2 h-2 rounded-full bg-[#082C22]" />
-          <span>Interactive GPU Shader: Drag or Swipe to Morph</span>
+        <div className="text-[13px] text-[#082C22]/85 font-semibold tracking-wide">
+          Drag or swipe to explore each timepiece
         </div>
       </div>
     </section>
